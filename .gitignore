@@ -1,0 +1,10 @@
+build/
+scenes/out/
+sim/obj_dir/
+sim/obj_dir_trace/
+__pycache__/
+.Xil/
+*.jou
+*.log
+*.fst
+*.vcd
