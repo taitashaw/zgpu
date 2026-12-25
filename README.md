@@ -10,8 +10,12 @@ without comments, for the AMD ZCU104 board. No processor core inside, no vendor 
 
 ## Try it
 
-You need Linux, [Verilator](https://verilator.org) 5, a C++17 compiler, make, and Python 3 with NumPy
-and Pillow. No FPGA tools.
+Everything in this section is simulation. You do not need Vivado or an FPGA board. You need Linux and
+these free tools:
+
+- [Verilator](https://verilator.org) 5: turns the SystemVerilog into a fast simulator program
+- a C++17 compiler and make: build that program
+- Python 3 with NumPy (the maths) and Pillow (saves the pictures)
 
 ```bash
 ./test.sh                 # 131 test scenes, 183 pictures, two bus timings, against the Python model
