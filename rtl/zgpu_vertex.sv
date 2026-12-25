@@ -31,7 +31,7 @@ module zgpu_vertex (
   // Wait counts. Each is larger than the matching pipeline depth.
   localparam logic [3:0] POS_WAIT = 4'd9;   // position pipeline depth 6
   localparam logic [3:0] NDC_WAIT = 4'd11;  // NDC pipeline depth 8
-  // Lighting depth is 17; it always has more than 9 + 41 + 11 cycles.
+  // Lighting depth is 17; a valid vertex gives it more than 9 + 41 + 11 cycles.
 
   // ---------------------------------------------------------------- config
   logic signed [31:0] M [4][4];

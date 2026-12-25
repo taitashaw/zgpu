@@ -1,7 +1,7 @@
 // zgpu_ram: simple dual-port RAM (one write port, one read port, one clock).
 //
 // Read timing: raddr is sampled at a rising edge E0; the word is in rdata
-// after E1 + 1, that is rdata is valid in the second cycle after the cycle
+// after the next edge, E1. So rdata is valid in the second cycle after the cycle
 // that presented raddr ("read latency 2"). The second register is the BRAM
 // output register (DOB_REG), so the block RAM runs fully registered.
 //

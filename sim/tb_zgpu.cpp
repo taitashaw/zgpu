@@ -239,7 +239,8 @@ int main(int argc, char** argv) {
   idle_cycles(4);
 
   const uint32_t id = axi_read(A_ID);
-  std::printf("ID 0x%08x %s\n", id, id == 0x5A475055u ? "ok" : "MISMATCH");
+  std::printf("ID 0x%08x\n", id);
+  if (id != 0x5A475055u) fatal("wrong ID register, expected 0x5A475055");
 
   std::ifstream in(scene_path);
   if (!in) {

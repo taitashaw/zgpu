@@ -15,9 +15,10 @@ these free tools:
 
 - [Verilator](https://verilator.org) 5: turns the SystemVerilog into a fast simulator program
 - a C++17 compiler and make: build that program
-- Python 3 with NumPy (the maths) and Pillow (saves the pictures)
+- Python 3 with NumPy (the maths) and Pillow 10.1 or newer (saves the pictures)
 
 ```bash
+git clone https://github.com/taitashaw/zgpu && cd zgpu
 ./test.sh                 # 131 test scenes, 183 pictures, two bus timings, against the Python model
 python3 bugs/break_it.py  # break the GPU nine ways and see which tests notice
 ```
@@ -81,12 +82,18 @@ sim/run_scene.sh bugs/card/card.scene build/card
 python3 model/fb2png.py build/card_0.fb build/card.png --scale 3
 ```
 
-`bugs/card/` holds the same reindeer in a Santa hat, with and without snow. With bug 6 the full card
-has 208 wrong pixels, all because some snow is on the right. Take the snow out and the picture is
-perfect: 0 wrong. Move that reindeer right and 10,388 go wrong. `break_it.py` prints all three.
+`bugs/card/` holds three scenes made by [bugs/card.py](bugs/card.py): a similar reindeer in a Santa hat.
+With bug 6, `break_it.py` prints these wrong pixels for them:
 
-Verilator's lint with every warning on (`verilator --lint-only -Wall`) reports nothing for the working
-design and nothing for bug 6.
+| Scene | What it shows | Wrong pixels |
+|---|---|---|
+| `card.scene` | the full card, with snow | 208, all from snowflakes on the right |
+| `hat.scene` | no snow | 0 |
+| `hat_right.scene` | no snow, reindeer moved right | 10,388 |
+
+`make -C sim lint` runs Verilator's code checker with all warnings on, except "unused bits" at 12 marked
+places. It reports nothing for the working design and nothing for bug 6. With those 12 switched back
+on, both give the same 14 warnings.
 
 ### Can you hide a bug from all 131?
 
@@ -103,6 +110,13 @@ python3 model/compare.py build/model build/broken  # shows the pixels that diffe
 Please open an issue with the line and the scene.
 
 ## How it works
+
+![Block diagram: the host writes vertices and triangles over AXI4-Lite, three stages turn them into pixels, and the host reads the picture back](docs/architecture.png)
+
+The host loads a scene and starts the GPU. The vertex stage moves, lights and projects every vertex.
+Setup takes the triangles one at a time, drops the ones facing away and finds the box around each.
+The raster stage walks that box one pixel per clock and keeps a pixel only if it is inside the
+triangle and nearer than what is already there. While one triangle is drawn, setup prepares the next.
 
 | File in `rtl/` | Job |
 |---|---|
@@ -125,7 +139,8 @@ rejected. It prints 290 counter checks: these 218 plus one for each of the 72 de
 **Speed:** in simulation the demo pictures take 161,340 to 188,369 clocks each. At 150 MHz that is
 about 800 to 930 pictures a second for the drawing alone. With loading the scene and reading the
 picture back over the bus, the test bench needs 560,000 to 590,000 clocks a picture, or
-roughly 260 a second.
+roughly 260 a second. A real Arm core that reads one word at a time will probably be slower. That is
+not measured yet.
 
 **Limits:** 1,024 vertices and 2,048 triangles per picture, one light, 16-bit colour, no textures.
 Colour is blended in screen space, not corrected for perspective. A triangle is dropped whole, not
@@ -142,13 +157,13 @@ Part xczu7ev, whole design including the bus connection to the Arm cores:
 
 | Clock | Timing | LUTs | Flip-flops | Block RAM | DSPs |
 |---|---|---|---|---|---|
-| 150 MHz | met, 1.739 ns to spare (setup) | 4,680 | 5,728 | 82 | 78 |
+| 150 MHz | met, 1.739 ns to spare (setup), 0.005 ns (hold) | 4,680 | 5,728 | 82 | 78 |
 
 Still to do:
 
 - Run it on the board. There is no Arm-side software yet.
 - The interrupt stays high until the next picture starts, so software has to mask it. The test
-  bench does not check the interrupt yet.
+  bench does not check the interrupt, or reading the settings registers back, yet.
 - No display output. The picture is read back over the bus.
 
 ## Licence

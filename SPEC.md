@@ -6,9 +6,9 @@ divide, viewport, back-face culling, edge-function rasterisation, depth test, Go
 The host (the ZCU104's Arm cores, or a testbench) writes the scene over AXI4-Lite, starts the GPU
 and reads the framebuffer back over the same port.
 
-This document is the single source of truth. The RTL and the Python reference model are written
-separately from it. **Every arithmetic step below is exact integer arithmetic.** The two must agree
-on every pixel and every statistic counter.
+The hardware (`rtl/`) and the Python model (`model/`) both follow this page and share no code.
+**Every arithmetic step below is exact integer arithmetic**, so the two must agree on every pixel
+and every counter.
 
 ## 0. Conventions
 
@@ -189,6 +189,10 @@ Plain text, one command per line, `#` starts a comment:
 
     W <offset_hex> <data_hex>     AXI write of one 32-bit word
     RUN <ctrl_hex>                write CTRL = ctrl (bit0 must be 1), then wait for STATUS.DONE
+
+A scene must write every register and memory word that it uses before the first RUN, and the first
+RUN must clear (ctrl 1). The RTL resets its registers to 0, but the model stops with an error if a
+scene relies on that.
 
 After each RUN, a runner writes two outputs, numbered from 0 per scene file:
 

@@ -3,7 +3,7 @@
 
 Implements SPEC.md v1.0 sections 1 to 4 (register file, memories, one run,
 vertex function, triangle function) and the scene runner of section 6.
-Written from SPEC.md alone.
+It follows SPEC.md only and shares no code with rtl/.
 
 Usage:
   python3 model/zgpu_model.py <scene_file> <out_prefix> [options]
@@ -292,9 +292,9 @@ class ZGPU:
         if MVP_BASE <= offset < MVP_BASE + 64:
             return self.mvp[(offset - MVP_BASE) >> 2] & MASK32
         if NMAT_BASE <= offset < NMAT_BASE + 36:
-            return self.nmat[(offset - NMAT_BASE) >> 2] & 0xFFFF
+            return self.nmat[(offset - NMAT_BASE) >> 2] & MASK32
         if LIGHT_BASE <= offset < LIGHT_BASE + 12:
-            return self.light[(offset - LIGHT_BASE) >> 2] & 0xFFFF
+            return self.light[(offset - LIGHT_BASE) >> 2] & MASK32
         if FB_BASE <= offset < FB_BASE + 4 * NPIX:
             return int(self.colour[(offset - FB_BASE) >> 2])
         return 0
