@@ -68,6 +68,15 @@ column 229, so the missing bit is always zero. Move it right and 8,348 pixels go
 
 ### The Christmas card
 
+![A reindeer in a Santa hat, in the snow, drawn by zgpu in simulation](docs/card.png)
+
+Draw it yourself after `./test.sh`:
+
+```bash
+sim/run_scene.sh bugs/card/card.scene build/card
+python3 model/fb2png.py build/card_0.fb build/card.png --scale 3
+```
+
 `bugs/card/` holds the same reindeer in a Santa hat, with and without snow. With bug 6 the full card
 has 208 wrong pixels, all because some snow is on the right. Take the snow out and the picture is
 perfect: 0 wrong. Move that reindeer right and 10,388 go wrong. `break_it.py` prints all three.
