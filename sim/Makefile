@@ -9,6 +9,7 @@ RTL       := $(RTL_DIR)/zgpu_axi.v \
              $(RTL_DIR)/zgpu_axil.sv \
              $(RTL_DIR)/zgpu_core.sv \
              $(RTL_DIR)/zgpu_ram.sv \
+             $(RTL_DIR)/zgpu_fbram.sv \
              $(RTL_DIR)/zgpu_div.sv \
              $(RTL_DIR)/zgpu_vertex.sv \
              $(RTL_DIR)/zgpu_setup.sv \

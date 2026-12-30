@@ -69,13 +69,13 @@ module zgpu_core (
     .clk(clk), .we(ptv_we), .waddr(ptv_waddr), .wdata(ptv_wdata),
     .raddr(ptv_raddr), .rdata(ptv_rdata));
 
-  // Both frame memories power up as zero, the block RAM default: colour 0x0000,
+  // Both frame memories power up as zero, the UltraRAM default: colour 0x0000,
   // depth stored inverted so zero means 0xFFFF (as if cleared with colour 0).
-  zgpu_ram #(.AW(17), .DW(16), .DEPTH(76800), .INIT(16'h0000)) u_cbuf (
+  zgpu_fbram #(.AW(17), .DEPTH(76800)) u_cbuf (
     .clk(clk), .we(fb_we), .waddr(fb_waddr), .wdata(fb_wcol),
     .raddr(fb_raddr), .rdata(fb_rdata));
 
-  zgpu_ram #(.AW(17), .DW(16), .DEPTH(76800), .INIT(16'h0000)) u_dbuf (
+  zgpu_fbram #(.AW(17), .DEPTH(76800)) u_dbuf (
     .clk(clk), .we(fb_we), .waddr(fb_waddr), .wdata(fb_wz),
     .raddr(dep_raddr), .rdata(dep_rdata));
 

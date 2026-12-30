@@ -17,7 +17,7 @@
 //   out  compare z < depth, write register for both buffers
 //
 // The depth buffer stores the inverted depth (~z). The cleared value 0xFFFF is
-// then stored as 0x0000, which is the block RAM power-up value, so no RAM
+// then stored as 0x0000, which is the UltraRAM power-up value, so no RAM
 // initialisation is needed on the FPGA (Vivado ignores initial loops longer
 // than 65,536 iterations). z < depth  <=>  z < ~stored.
 //

@@ -127,6 +127,7 @@ triangle and nearer than what is already there. While one triangle is drawn, set
 | `zgpu_setup.sv` | drops back-facing, zero-area or invalid triangles, finds the box around each one, sets up its edges |
 | `zgpu_raster.sv` | walks the box one pixel per clock: inside test, depth test, smooth colour |
 | `zgpu_div.sv`, `zgpu_ram.sv` | divider and block RAM |
+| `zgpu_fbram.sv` | the picture and its depth, in UltraRAM, four pixels to a word |
 
 [SPEC.md](SPEC.md) defines every step in exact whole-number arithmetic. The hardware (`rtl/`) and the
 Python model (`model/`) are two separate implementations of that page, so they must agree on
@@ -155,9 +156,14 @@ VIVADO=/path/to/vivado boards/zcu104/build.sh   # Vivado 2025.2 with the ZCU104 
 
 Part xczu7ev, whole design including the bus connection to the Arm cores:
 
-| Clock | Timing | LUTs | Flip-flops | Block RAM | DSPs |
-|---|---|---|---|---|---|
-| 150 MHz | met, 1.739 ns to spare (setup), 0.005 ns (hold) | 4,680 | 5,728 | 82 | 78 |
+| Version | Timing at 150 MHz | LUTs | Flip-flops | Block RAM | UltraRAM | DSPs |
+|---|---|---|---|---|---|---|
+| first | met, 1.739 ns to spare (setup), 0.005 ns (hold) | 4,680 | 5,728 | 82 | 0 | 78 |
+| now | met, 2.425 ns to spare (setup), 0.003 ns (hold) | 3,626 | 5,621 | 8 | 10 | 78 |
+
+The first version kept the picture and its depth in block RAM: 74 of the 82. Now they sit in UltraRAM.
+One UltraRAM is 4,096 words of 72 bits, so four 16-bit pixels share a word and each memory takes five.
+The read delay is the same, so every picture and every clock count is the same too.
 
 Still to do:
 
