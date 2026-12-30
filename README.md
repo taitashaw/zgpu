@@ -154,6 +154,8 @@ pixels from the screen's top left corner.
 VIVADO=/path/to/vivado boards/zcu104/build.sh   # Vivado 2025.2 with the ZCU104 board files
 ```
 
+![The chip before and after: 82 block RAMs in yellow become 8, with 10 UltraRAMs in blue](docs/uram.png)
+
 Part xczu7ev, whole design including the bus connection to the Arm cores:
 
 | Version | Timing at 150 MHz | LUTs | Flip-flops | Block RAM | UltraRAM | DSPs |
@@ -164,6 +166,8 @@ Part xczu7ev, whole design including the bus connection to the Arm cores:
 The first version kept the picture and its depth in block RAM: 74 of the 82. Now they sit in UltraRAM.
 One UltraRAM is 4,096 words of 72 bits, so four 16-bit pixels share a word and each memory takes five.
 The read delay is the same, so every picture and every clock count is the same too.
+Most of the drop in LUTs is Vivado choosing differently in a new run, not the memory: built on its own,
+the GPU goes from 3,164 to 3,037.
 
 Still to do:
 
